@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+@keyframes subtle-shake {
+  0%,100% { transform: translateX(0) translateY(0); }
+  25% { transform: translateX(1px) translateY(-1px); }
+  50% { transform: translateX(-1px) translateY(1px); }
+  75% { transform: translateX(1px) translateY(1px); }
+}
+.animate-subtle-shake { animation: subtle-shake 0.3s ease-in-out; }
+
+.card-smoke { position: relative; }
+.card-smoke::before {
+  content: ''; position: absolute; inset: 0; border-radius: 36px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 100%);
+  pointer-events: none; z-index: 1;
+}
+.card-smoke::after {
+  content: ''; position: absolute; inset: 0; border-radius: 36px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.08) 0%, transparent 60%);
+  pointer-events: none; z-index: 2;
+}
+
+@keyframes float-1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-20px,-30px)} }
+@keyframes float-2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(30px,-20px)} }
+@keyframes float-3 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-15px,25px)} }
+.dot-1 { animation: float-1 8s ease-in-out infinite; }
+.dot-2 { animation: float-2 6s ease-in-out infinite 1s; }
+.dot-3 { animation: float-3 7s ease-in-out infinite 2s; }
